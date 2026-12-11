@@ -10,14 +10,43 @@
   a { color: #0000ee; }
   a:visited { color: #551a8b; }
   .page { width: 100%; max-width: 680px; table-layout: fixed; }
+  body.wide .page { max-width: 880px; }
   .box { background: #ffffff; border: 3px outset #a0a0a0; padding: 10px 16px; margin: 0 0 14px; }
   h1 { color: #000000; font-size: 30px; margin: 4px 0 8px; letter-spacing: 1px; }
   h2 { color: #000000; font-size: 20px; margin: 0 0 10px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
   i { color: #555555; }
   ul { padding-left: 1.3em; margin: 0; }
   li { margin-bottom: 0.9em; }
   img.px { image-rendering: pixelated; }
   .photo { border: 3px outset #a0a0a0; width: 120px; height: auto; }
+  .navigation { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-bottom: 14px; }
+  .navigation a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 3px 18px; border: 3px outset #a0a0a0; background: white; font-weight: bold; }
+  .navigation a[aria-current="page"] { border-style: inset; background: #ffffcc; color: black; }
+  a:focus-visible { outline: 3px dashed #0000ee; outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .art-label img { display: none; width: auto; max-width: 100%; height: auto; max-height: 64px; vertical-align: middle; }
+  h1.art-label img { width: 480px; max-height: none; transform: translateX(12.5%); }
+  .navigation .art-label img { max-height: 44px; }
+  .navigation a[aria-current="page"] img { mix-blend-mode: multiply; }
+  .art-label.has-art img { display: inline-block; }
+  .art-label.has-art .label-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .intro { text-align: center; }
+  .project { display: flex; gap: 16px; align-items: flex-start; }
+  .project + .project { border-top: 1px dashed #a0a0a0; margin-top: 18px; padding-top: 18px; }
+  .project .media { flex: 0 0 48%; margin: 0; }
+  .project .media img, .project .media video { display: block; width: 100%; height: auto; border: 3px outset #a0a0a0; background: #fff; }
+  .project .media figcaption { margin-top: 3px; font-size: 12px; color: #777; }
+  .project .media figcaption a { color: inherit; }
+  .project .text { flex: 1; min-width: 0; }
+  .project h3 { margin-top: 0; }
+  .project p { margin: 6px 0 10px; }
+  .status { font-size: 14px; color: #555; }
+  @media (max-width: 560px) {
+    .project { flex-direction: column; }
+    .project .media { flex-basis: auto; width: 100%; }
+  }
+  .box { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -27,7 +56,7 @@
 <div class="box"><center>
   <!-- To add a photo, upload photo.jpg to the repo. If it's missing, it hides itself. -->
   <img class="photo" src="photo.jpg" alt="Photo of Syon Mansur" onerror="this.remove()"><br>
-  <h1>Syon Mansur</h1>
+  <h1 class="art-label" data-art="name"><span class="label-text">Syon Mansur</span></h1>
   PhD Student, Neuroscience<br>
   University of California, Los Angeles<br>
   NSF Graduate Research Fellow<br>
@@ -39,9 +68,15 @@
   <!-- | <a href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a> -->
 </center></div>
 
+<nav class="navigation" aria-label="Main navigation">
+  <a href="#home" class="art-label" data-art="homeTab"><span class="label-text">Home</span></a>
+  <a href="#projects" class="art-label" data-art="projectsTab"><span class="label-text">Projects</span></a>
+</nav>
 
+<main>
+<section id="home" aria-label="Home">
 <div class="box">
-<h2>About Me</h2>
+<h2 class="art-label" data-art="about"><span class="label-text">About Me</span></h2>
 
 <p>I'm a second-year PhD student advised by Dr. Joel Zylberberg at UCLA. I study how artificial neural networks can learn good representations without end-to-end backpropagation, and I want to better understand when local, brain-inspired learning rules work.</p>
 
@@ -50,11 +85,10 @@
 <p>Before this, I worked on hippocampal place cells in the Wikenheiser Lab (UCLA), studied dopamine circuits in the Hollon Lab (UCSD), and built automated EEG analysis pipelines in the Mucke Lab (Gladstone/UCSF).</p>
 
 <p>If any of this sounds interesting to you, don't hesitate to reach out-- I'm looking for internship opportunities in 2027!</p>
-
 </div>
 
 <div class="box">
-<h2>Papers</h2>
+<h2 class="art-label" data-art="papers"><span class="label-text">Papers</span></h2>
 <ul>
   <li>
     Increasing width allows greedy layer-wise training to rival end-to-end backpropagation in self-supervised learning<br>
@@ -78,6 +112,87 @@
   </li> -->
 </ul>
 </div>
+</section>
+
+<section id="projects" aria-labelledby="projects-heading">
+<div class="box intro">
+  <h2 id="projects-heading" class="art-label" data-art="projects"><span class="label-text">Projects</span></h2>
+  <p>Things I'm working on, in and out of the lab.</p>
+  [<a href="https://github.com/SyonMansur?tab=repositories">All repositories on GitHub</a>]
+</div>
+<div class="box">
+  <h2 class="art-label" data-art="science"><span class="label-text">Science</span></h2>
+  <!-- Copy an article below to add another project: picture or video on the left, text on the right.
+       The <figcaption> tab under the picture is optional (use it for credits). -->
+  <article class="project">
+    <figure class="media">
+      <img src="fig-width-greedy.png" alt="Plot of test kNN accuracy against encoder width for Conv4: greedy layer-wise training catches up to end-to-end training as width increases">
+      <figcaption><a href="https://arxiv.org/abs/2610.00753">Mansur &amp; Zylberberg (2026)</a></figcaption>
+    </figure>
+    <div class="text">
+      <h3>Wide networks &amp; local learning</h3>
+      <p>How far can we get without end-to-end backpropagation? Are there conditions where local learning can produce comparable representations? Here, we explore width as a potential variable and find that increasing width allows greedy layer-wise self-supervised learning to match or even beat end-to-end training.</p>
+      [<a href="https://github.com/SyonMansur/greedy_wide_ssl">code</a>]
+      [<a href="https://arxiv.org/abs/2610.00753">paper</a>]
+    </div>
+  </article>
+  <article class="project">
+    <figure class="media">
+      <img src="fig-eeg-das2023.png" alt="Example EEG traces at baseline, during a seizure, and with interictal spikes, from wild-type and TREM2 knock-in mice">
+      <figcaption><a href="https://doi.org/10.1016/j.nbd.2023.106263" title="Figure 1A from Das et al. (2023), Neurobiology of Disease, licensed CC BY-NC-ND 4.0">Das et al. (2023)</a></figcaption>
+    </figure>
+    <div class="text">
+      <h3>Automated EEG analysis pipeline</h3>
+      <p>A pipeline I built in the Mucke Lab (Gladstone/UCSF) for 24-hour EEG and video recordings from mouse models of Alzheimer's disease. It scores sleep and wake states, detects spikes, seizures and spike-wave discharges, and computes clean power spectra, replacing manual scoring.</p>
+      [<a href="https://github.com/SyonMansur/automated_eeg_pipeline">code</a>]
+    </div>
+  </article>
+  <article class="project">
+    <figure class="media">
+      <img src="fig-meth-placefields.png" alt="Left: a rat's path around a square track, with red dots marking where one place cell fired. Right: tuning curves for many place cells, each row one cell's firing along the track, forming a diagonal">
+      <figcaption>Mansur, Mueller &amp; Wikenheiser (2024)</figcaption>
+    </figure>
+    <div class="text">
+      <h3>Methamphetamine &amp; hippocampal place cells</h3>
+      <p>In the Wikenheiser Lab (UCLA), I led a project on how methamphetamine affects hippocampal place cells, neurons that fire at specific spots as a rat runs around a track (the red dots). I built a MATLAB analysis pipeline that revealed disrupted backward place-field expansion and theta phase precession.</p>
+    </div>
+  </article>
+  <article class="project">
+    <figure class="media">
+      <img src="fig-hollon-da.png" alt="Dopamine release traces: stimulating excitatory inputs raises dopamine in the tail of the striatum but dips it in the dorsolateral striatum, and the tail-of-striatum response grows with stimulation frequency">
+      <figcaption><a href="https://doi.org/10.1101/2025.06.03.657460" title="Figure 4C–D from Hadjas et al. (2025), bioRxiv, CC BY 4.0 (cropped)">Hadjas et al. (2025)</a></figcaption>
+    </figure>
+    <div class="text">
+      <h3>Dopamine neurons &amp; Parkinson's disease</h3>
+      <p>In the Hollon Lab (UCSD), I worked on a project showing that Parkinson's-vulnerable and -resilient dopamine neurons respond oppositely to excitatory input: dopamine release rose in the tail of the striatum but dipped in the dorsolateral striatum. I built analysis pipelines in MATLAB for the fiber-photometry data.</p>
+      [<a href="https://doi.org/10.1101/2025.06.03.657460">paper</a>]
+    </div>
+  </article>
+  <!-- Hidden for now, uncomment to bring it back:
+  <article class="project">
+    <div class="text">
+      <h3>Local learning in spiking networks</h3>
+      <div class="status">In progress</div>
+      <p>Building fully local, spiking networks that learn representations from real sensory inputs through self-supervised learning.</p>
+    </div>
+  </article> -->
+</div>
+<div class="box">
+  <h2 class="art-label" data-art="fun"><span class="label-text">Fun</span></h2>
+  <article class="project">
+    <figure class="media">
+      <video src="ghost-inputs.mp4" poster="ghost-inputs.jpg" preload="metadata" muted loop playsinline controls aria-label="Explainer video: how the model works, then my gameplay with its estimated inputs"></video>
+      <figcaption>Footage: <a href="https://www.youtube.com/@MK8DXLive">MK8DX Live</a></figcaption>
+    </figure>
+    <div class="text">
+      <h3>Ghost Inputs</h3>
+      <p>Can you tell which buttons someone is pressing just by watching them play? I trained a model on world record Mario Kart 8 Deluxe time trials that show their inputs on screen, then had it guess the stick direction and drift button from my own gameplay.</p>
+      [<a href="https://github.com/SyonMansur/ghost_inputs">code</a>]
+    </div>
+  </article>
+</div>
+</section>
+</main>
 
 <center>
   <img class="px" src="button_ucla_neuro.png" width="88" height="31" alt="UCLA Neuro PhD">
@@ -86,5 +201,61 @@
 
 </td></tr></table>
 </center>
+<script>
+  // HAND-DRAWN ART: keep these six PNG files in the same folder as index.html.
+  // Example: homeTab: 'art/tab-home.png', science: 'art/heading-science.png'
+  // Empty paths or missing images keep the original text visible.
+  // Suggested canvases: tabs 300 x 100 px; headings 600 x 120 px.
+  const artwork = {
+    name: 'syonmansur.png',
+    homeTab: 'home.png',
+    projectsTab: 'projects.png',
+    about: '',
+    papers: '',
+    projects: 'projectsheader.png',
+    science: 'science.png',
+    fun: 'fun.png'
+  };
+
+  document.querySelectorAll('[data-art]').forEach(label => {
+    const path = artwork[label.dataset.art];
+    if (!path) return;
+    const img = new Image();
+    img.alt = ''; // The original text remains available to screen readers.
+    img.className = 'px';
+    img.onload = () => label.classList.add('has-art');
+    img.onerror = () => { label.classList.remove('has-art'); img.remove(); };
+    label.prepend(img);
+    img.src = path;
+  });
+
+  // Hash links support direct links, reloads, and the browser Back button.
+  // Without JavaScript both sections stay readable and navigation still works.
+  function showPage() {
+    const active = location.hash === '#projects' ? 'projects' : 'home';
+    document.querySelectorAll('main > section').forEach(section => {
+      section.hidden = section.id !== active;
+    });
+    document.querySelectorAll('.navigation a').forEach(link => {
+      if (link.hash === '#' + active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    document.title = active === 'projects' ? "Projects | Syon Mansur" : "Syon Mansur's Home Page";
+    // The Projects page gets a wider layout so the side-by-side projects have room.
+    document.body.classList.toggle('wide', active === 'projects');
+  }
+
+  // Project videos play while they're on screen and pause otherwise
+  // (including while the Home tab is showing).
+  const videoWatcher = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.play().catch(() => {});
+      else entry.target.pause();
+    });
+  });
+  document.querySelectorAll('#projects video').forEach(video => videoWatcher.observe(video));
+  window.addEventListener('hashchange', showPage);
+  showPage();
+</script>
 </body>
 </html>
